@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    >
+
+    <meta
+        name="description"
+        content="0nlineChat by 0wn MB — Draw, chat and connect."
+    >
+
+    <title>0nlineChat — 0wn MB</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-icon">0</div>
+
+            <div>
+                <h1><span>0nline</span>Chat</h1>
+                <p>by 0wn MB</p>
+            </div>
+        </div>
+
+        <div class="topbar-actions">
+            <div class="connection-status">
+                <span class="status-dot"></span>
+                Local Beta
+            </div>
+
+            <button class="icon-button" id="settingsButton" title="Settings">
+                ⚙
+            </button>
+        </div>
+    </header>
+
+
+    <main class="main-layout">
+
+        <aside class="sidebar">
+
+            <div class="sidebar-title">
+                <h2>Channels</h2>
+                <span>Beta 1.0</span>
+            </div>
+
+            <nav class="channel-list">
+
+                <button class="channel active" data-channel="SB">
+                    <div class="channel-symbol">SB</div>
+
+                    <div class="channel-information">
+                        <strong>SB</strong>
+                        <small>Public chat</small>
+                    </div>
+
+                    <span class="channel-live">LIVE</span>
+                </button>
+
+
+                <button class="channel locked" disabled>
+                    <div class="channel-symbol">SV</div>
+
+                    <div class="channel-information">
+                        <strong>SV</strong>
+                        <small>Coming Soon!</small>
+                    </div>
+
+                    <span class="lock-icon">🔒</span>
+                </button>
+
+
+                <button class="channel locked" disabled>
+                    <div class="channel-symbol">SR</div>
+
+                    <div class="channel-information">
+                        <strong>SR</strong>
+                        <small>Coming Soon!</small>
+                    </div>
+
+                    <span class="lock-icon">🔒</span>
+                </button>
+
+
+                <button class="channel locked" disabled>
+                    <div class="channel-symbol">SM</div>
+
+                    <div class="channel-information">
+                        <strong>SM</strong>
+                        <small>Coming Soon!</small>
+                    </div>
+
+                    <span class="lock-icon">🔒</span>
+                </button>
+
+            </nav>
+
+
+            <div class="user-card">
+                <div class="user-avatar" id="userAvatar">G</div>
+
+                <div class="user-information">
+                    <strong id="displayUsername">Guest</strong>
+                    <small>Online</small>
+                </div>
+
+                <button class="edit-user-button" id="editUsernameButton">
+                    ✎
+                </button>
+            </div>
+
+        </aside>
+
+
+        <section class="chat-panel">
+
+            <div class="panel-header">
+                <div>
+                    <h2>SB Channel</h2>
+                    <p>Talk, draw and share.</p>
+                </div>
+
+                <div class="member-count">
+                    <span>●</span>
+                    <strong>1</strong>
+                    online
+                </div>
+            </div>
+
+
+            <div class="messages" id="messages">
+
+                <div class="welcome-card">
+                    <div class="welcome-logo">0</div>
+
+                    <div>
+                        <h3>Welcome to 0nlineChat!</h3>
+
+                        <p>
+                            SB is now available. SV, SR and SM are coming soon.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="creation-panel">
+
+            <div class="panel-header">
+                <div>
+                    <h2>Create</h2>
+                    <p>Write or draw your message.</p>
+                </div>
+
+                <button class="clear-all-button" id="clearCanvasButton">
+                    Clear
+                </button>
+            </div>
+
+
+            <div class="mode-switch">
+                <button class="mode-button active" data-mode="draw">
+                    ✏ Draw
+                </button>
+
+                <button class="mode-button" data-mode="text">
+                    T Text
+                </button>
+            </div>
+
+
+            <div class="canvas-container" id="canvasContainer">
+
+                <canvas id="drawingCanvas"></canvas>
+
+                <div class="canvas-placeholder" id="canvasPlaceholder">
+                    Draw something...
+                </div>
+
+            </div>
+
+
+            <div class="drawing-tools" id="drawingTools">
+
+                <button
+                    class="tool-button active"
+                    id="penButton"
+                    title="Pen"
+                >
+                    ✏
+                </button>
+
+                <button
+                    class="tool-button"
+                    id="eraserButton"
+                    title="Eraser"
+                >
+                    ◻
+                </button>
+
+
+                <label class="color-picker-label" title="Pen color">
+                    <input
+                        type="color"
+                        id="colorPicker"
+                        value="#8b5cff"
+                    >
+
+                    <span class="color-preview" id="colorPreview"></span>
+                </label>
+
+
+                <div class="size-control">
+                    <span>Size</span>
+
+                    <input
+                        type="range"
+                        id="brushSize"
+                        min="2"
+                        max="24"
+                        value="5"
+                    >
+
+                    <strong id="brushSizeValue">5</strong>
+                </div>
+
+
+                <button
+                    class="tool-button"
+                    id="undoButton"
+                    title="Undo"
+                >
+                    ↶
+                </button>
+
+            </div>
+
+
+            <div class="text-mode hidden" id="textMode">
+
+                <textarea
+                    id="textMessage"
+                    maxlength="250"
+                    placeholder="Type your message..."
+                ></textarea>
+
+                <div class="character-counter">
+                    <span id="characterCount">0</span>/250
+                </div>
+
+            </div>
+
+
+            <div class="composer-footer">
+
+                <input
+                    type="text"
+                    id="captionInput"
+                    maxlength="80"
+                    placeholder="Add a caption..."
+                >
+
+                <button class="send-button" id="sendButton">
+                    Send
+                    <span>➤</span>
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer class="footer">
+        <span>0nlineChat Beta</span>
+        <span>© 0wn MB — Zerown Mobile</span>
+    </footer>
+
+</div>
+
+
+<div class="modal hidden" id="usernameModal">
+
+    <div class="modal-overlay"></div>
+
+    <div class="modal-content">
+        <div class="modal-logo">0</div>
+
+        <h2>Choose your username</h2>
+
+        <p>This name will appear next to your messages.</p>
+
+        <input
+            type="text"
+            id="usernameInput"
+            maxlength="18"
+            placeholder="Username"
+            autocomplete="off"
+        >
+
+        <div class="modal-actions">
+            <button class="secondary-button" id="cancelUsernameButton">
+                Cancel
+            </button>
+
+            <button class="primary-button" id="saveUsernameButton">
+                Continue
+            </button>
+        </div>
+
+        <p class="input-error hidden" id="usernameError">
+            Enter at least 2 characters.
+        </p>
+    </div>
+
+</div>
+
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
